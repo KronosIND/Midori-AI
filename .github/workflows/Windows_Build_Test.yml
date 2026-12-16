@@ -7,7 +7,7 @@ jobs:
   Windows-Subsystem-Manager-Raw:
     runs-on: [self-hosted, killers-pc, Windows, X64]
     env:
-      PIP_CACHE_DIR: ${{ runner.temp }}/pip-cache
+      PIP_CACHE_DIR: ${{ github.workspace }}/.pip-cache
     strategy:
       max-parallel: 5
 
@@ -40,7 +40,7 @@ jobs:
   Windows-Subsystem-Manager-Baked:
     runs-on: [self-hosted, killers-pc, Linux, X64]
     env:
-      PIP_CACHE_DIR: ${{ runner.temp }}/pip-cache
+      PIP_CACHE_DIR: ${{ github.workspace }}/.pip-cache
     strategy:
       max-parallel: 5
 
