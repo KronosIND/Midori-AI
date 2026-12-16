@@ -5,7 +5,9 @@ on: [push, pull_request]
 jobs:
         
   Windows-Subsystem-Manager-Raw:
-    runs-on: [windows-latest]
+    runs-on: [self-hosted, killers-pc, Windows, X64]
+    env:
+      PIP_CACHE_DIR: ${{ github.workspace }}/.pip-cache
     strategy:
       max-parallel: 5
 
@@ -16,15 +18,17 @@ jobs:
         python-version: '3.10'
     - name: Download Files
       run: |
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/model_installer/subsystem_manager.py
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/model_installer/carly_help.py
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/model_installer/setup_docker.py
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/model_installer/setup_models.py
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/model_installer/edit_models.py
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/model_installer/requirements.txt
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/midori_program_ver.txt
-        curl -O https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/python_ver.py
-        move subsystem_manager.py model_installer.py
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/model_installer/subsystem_manager.py
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/model_installer/carly_help.py
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/model_installer/setup_docker.py
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/model_installer/setup_models.py
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/model_installer/edit_models.py
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/model_installer/requirements.txt
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/midori_program_ver.txt
+        curl -O https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/python_ver.py
+        # pwsh default shell: move(=/Y) is a cmd-ism; Move-Item -Force overwrites
+        # stale leftovers from previous runs in reused persistent workspace slots
+        Move-Item -Force subsystem_manager.py model_installer.py
     - name: Install dependencies
       run: |
         pip install -r requirements.txt
@@ -36,7 +40,9 @@ jobs:
       run: |
         pyinstaller --onefile --clean model_installer.py
   Windows-Subsystem-Manager-Baked:
-    runs-on: [ubuntu-latest]
+    runs-on: [self-hosted, killers-pc, Linux, X64]
+    env:
+      PIP_CACHE_DIR: ${{ github.workspace }}/.pip-cache
     strategy:
       max-parallel: 5
 
@@ -47,7 +53,7 @@ jobs:
         python-version: '3.10'
     - name: Download Files
       run: |
-        curl -k --disable --disable-eprt -s https://raw.githubusercontent.com/lunamidori5/Midori-AI/master/other_files/midori_ai_manager/subsystem_python_env_setup.py > subsystem_setup.py
+        curl -k --disable --disable-eprt -s https://raw.githubusercontent.com/KronosIND/Midori-AI/master/other_files/midori_ai_manager/subsystem_python_env_setup.py > subsystem_setup.py
     - name: Make EXE file
       run: |
         python subsystem_setup.py
