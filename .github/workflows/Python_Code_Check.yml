@@ -5,7 +5,9 @@ on: [push, pull_request]
 jobs:
         
   Python-Lint-Full:
-    runs-on: [ubuntu-latest]
+    runs-on: [self-hosted, killers-pc, Linux, X64]
+    env:
+      PIP_CACHE_DIR: ${{ runner.temp }}/pip-cache
     strategy:
       max-parallel: 5
 
@@ -15,13 +17,9 @@ jobs:
       uses: actions/setup-python@v5
       with:
         python-version: '3.10'
-    - name: Add conda to system path
-      run: |
-        # $CONDA is an environment variable pointing to the root of the miniconda directory
-        echo $CONDA/bin >> $GITHUB_PATH
     - name: Install dependencies
       run: |
-        conda install flake8
+        pip install flake8
         pip install docker python-on-whales pyyaml PyInstaller requests py-cpuinfo pysimplegui openai colorama 
     - name: Lint with flake8
       run: |
